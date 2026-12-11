@@ -34,4 +34,13 @@ public class PaymentPageTest
     {
         assertEquals(TestFixtures.baseUrl.concat(TestFixtures.compareParams), paymentPage.getUrl(TestFixtures.getPayment()));
     }
+
+    @Test
+    public void getUrlWithSemicolons()
+    {
+        assertEquals(
+            TestFixtures.baseUrl.concat(TestFixtures.compareParamsWithSemicolons),
+            paymentPage.getUrl(TestFixtures.getPaymentWithSemicolons())
+        );
+    }
 }

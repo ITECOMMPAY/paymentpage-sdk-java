@@ -18,6 +18,10 @@ public class TestFixtures {
     public static String compareParams = "?project_id=60481&" +
             "signature=xdIXTiffRnObgBtT6YVSn10lvtdZQznyBDL2aafvTETigagUr5iof6CYCv097qoJDRROGGH4xNb%2BaF2GRTgA9Q%3D%3D" +
             "&payment_id=test_payment&interface_type=%7B%22id%22%3A+21%7D&best_before=2200-12-12T12%3A12%3A12%2B03%3A00";
+    public static String compareParamsWithSemicolons = "?project_id=60481&" +
+            "signature=VW%2B4cKqocQmLhwlEuKYzzhXoL%2FVZExgwy1lvRKKvjpSuEVE2xB0wJNUgIph9%2BAtHc8ljtAbfaHePFzyk1%2FnJWA%3D%3D" +
+            "&payment_id=test_payment&payment_description=Order123&customer_first_name=JohnDoe" +
+            "&interface_type=%7B%22id%22%3A+21%7D&best_before=2200-12-12T12%3A12%3A12%2B03%3A00";
     public static String callbackDataInvalid = "{...";
     public static String callbackDataInvalidSignatureRecursive = "{" +
         "\"body\": {" +
@@ -119,6 +123,13 @@ public class TestFixtures {
         map.put("status", "success");
 
         return map;
+    }
+
+    public static Payment getPaymentWithSemicolons() {
+        return
+            getPayment()
+                .setParam(Payment.PAYMENT_DESCRIPTION, "Order;123;")
+                .setParam(Payment.CUSTOMER_FIRST_NAME, "John;Doe");
     }
 
     public static SignatureHandler getSignatureHandler() {
